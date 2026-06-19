@@ -21,9 +21,6 @@ For each lesson:
 - 🌐 **A deployable static site**: video player + auto-scrolling transcript you can
   click to seek, a chapters tab, and a sources tab with WhatsApp-style link previews.
 
-Theme matches the [askmikeai.com](https://www.askmikeai.com) palette (charcoal +
-pink→orange brand gradient + teal accent).
-
 ## Quick start
 
 ```bash
