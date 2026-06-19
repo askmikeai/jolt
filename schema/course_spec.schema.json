@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Jolt course spec",
+  "type": "object",
+  "required": ["course_title", "lessons"],
+  "properties": {
+    "course_title": { "type": "string", "description": "Shown in the top bar and landing hero." },
+    "tagline": { "type": "string", "description": "Short kicker above the title (default: 'Informative entertainment')." },
+    "course_blurb": { "type": "string", "description": "One engaging paragraph for the landing page." },
+    "voice_id": { "type": "string", "description": "ElevenLabs voice id (default: Rachel, a clear stock narrator)." },
+    "tempo": { "type": "number", "description": "Narration speed-up factor (default 1.16).", "minimum": 1.0, "maximum": 1.5 },
+    "lessons": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["title", "subtitle", "beats"],
+        "properties": {
+          "title": { "type": "string" },
+          "subtitle": { "type": "string", "description": "One-line lesson subtitle." },
+          "beats": {
+            "type": "array",
+            "minItems": 1,
+            "description": "Teaching beats. Each becomes one or more ~15-20s on-screen cards.",
+            "items": {
+              "type": "object",
+              "required": ["term", "caption", "narration"],
+              "properties": {
+                "term": { "type": "string", "description": "Short on-screen key term / section label." },
+                "caption": { "type": "string", "description": "One-line thesis for the beat (the cyan caption)." },
+                "narration": { "type": "string", "description": "Spoken narration; plain English, punchy. ~120-160 words." },
+                "url": { "type": "string", "format": "uri", "description": "Real source to show on-screen and cite (becomes a link preview)." },
+                "query": { "type": "string", "description": "Image-search cue describing the ideal diagram for this beat." }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

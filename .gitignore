@@ -1,0 +1,20 @@
+# build output (videos, site, intermediate work)
+build/
+out/
+work/
+
+# secrets & local env
+.env
+.env.*
+*.key
+
+# python
+**/__pycache__/
+*.pyc
+
+# generated audio scratch
+*.wav
+
+# os / editor / deploy
+.DS_Store
+.vercel

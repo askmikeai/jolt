@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" font-family="-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+  <defs>
+    <linearGradient id="dull" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#222a3a"/><stop offset="1" stop-color="#161c28"/>
+    </linearGradient>
+    <linearGradient id="bright" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#123a5e"/><stop offset="1" stop-color="#0c7d77"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8ec5ff"/><stop offset="1" stop-color="#dff0ff"/>
+    </linearGradient>
+    <linearGradient id="vs" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#67e8f9"/><stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ============ LEFT: BORED ============ -->
+  <g>
+    <rect x="24" y="24" width="540" height="512" rx="26" fill="url(#dull)" stroke="#2f3a4f" stroke-width="2"/>
+    <text x="294" y="66" text-anchor="middle" fill="#8b97ad" font-size="22" font-weight="800" letter-spacing="3">BORED &amp; CHECKED OUT</text>
+
+    <!-- window with daydream sky -->
+    <g>
+      <rect x="60" y="104" width="150" height="124" rx="8" fill="url(#sky)" stroke="#3a465c" stroke-width="6"/>
+      <circle cx="100" cy="142" r="18" fill="#ffd567"/>
+      <ellipse cx="160" cy="160" rx="34" ry="16" fill="#ffffff" opacity="0.9"/>
+      <ellipse cx="138" cy="170" rx="22" ry="13" fill="#ffffff" opacity="0.9"/>
+      <line x1="135" y1="104" x2="135" y2="228" stroke="#3a465c" stroke-width="5"/>
+      <line x1="60" y1="166" x2="210" y2="166" stroke="#3a465c" stroke-width="5"/>
+    </g>
+    <!-- dull clock -->
+    <circle cx="470" cy="120" r="26" fill="#2b3446" stroke="#46536b" stroke-width="4"/>
+    <line x1="470" y1="120" x2="470" y2="104" stroke="#8b97ad" stroke-width="3"/>
+    <line x1="470" y1="120" x2="484" y2="120" stroke="#8b97ad" stroke-width="3"/>
+
+    <!-- Kid A: asleep face-down on desk -->
+    <g>
+      <text x="250" y="300" fill="#9fb0d4" font-size="26" font-weight="800">z</text>
+      <text x="268" y="282" fill="#9fb0d4" font-size="34" font-weight="800">Z</text>
+      <text x="292" y="258" fill="#9fb0d4" font-size="44" font-weight="800">Z</text>
+      <!-- desk -->
+      <rect x="120" y="404" width="190" height="20" rx="6" fill="#6b5436"/>
+      <rect x="138" y="424" width="14" height="74" fill="#52402a"/>
+      <rect x="278" y="424" width="14" height="74" fill="#52402a"/>
+      <!-- folded arms on desk -->
+      <rect x="150" y="384" width="150" height="26" rx="13" fill="#5b6b8c"/>
+      <!-- head resting -->
+      <circle cx="208" cy="372" r="34" fill="#f1c9a5"/>
+      <path d="M174 360 q34 -34 68 0 q4 -30 -34 -30 q-38 0 -34 30Z" fill="#3a2c1d"/>
+      <path d="M192 374 q8 6 16 0" stroke="#7a5b3c" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M216 374 q8 6 16 0" stroke="#7a5b3c" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <!-- Kid B: staring out the window -->
+    <g>
+      <rect x="350" y="404" width="170" height="20" rx="6" fill="#6b5436"/>
+      <rect x="366" y="424" width="14" height="74" fill="#52402a"/>
+      <rect x="490" y="424" width="14" height="74" fill="#52402a"/>
+      <!-- body -->
+      <path d="M398 404 q37 -54 74 0Z" fill="#7d5ba6"/>
+      <!-- head turned toward window (left) -->
+      <circle cx="435" cy="330" r="32" fill="#e8b487"/>
+      <path d="M403 320 q32 -36 64 0 q2 -28 -32 -28 q-34 0 -32 28Z" fill="#2c1d12"/>
+      <circle cx="421" cy="330" r="4" fill="#2c2c2c"/>
+      <circle cx="444" cy="330" r="4" fill="#2c2c2c"/>
+      <path d="M420 348 q12 4 24 0" stroke="#9a6a45" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- daydream sightline toward window -->
+      <path d="M404 322 C 320 300 250 250 196 196" stroke="#5b6b8c" stroke-width="3" stroke-dasharray="3 9" fill="none" opacity="0.8"/>
+    </g>
+  </g>
+
+  <!-- ============ VS ============ -->
+  <g>
+    <circle cx="600" cy="280" r="46" fill="url(#vs)"/>
+    <circle cx="600" cy="280" r="46" fill="none" stroke="#0b1020" stroke-width="6"/>
+    <text x="600" y="293" text-anchor="middle" fill="#0b1020" font-size="30" font-weight="900">VS</text>
+  </g>
+
+  <!-- ============ RIGHT: ENGAGED ============ -->
+  <g>
+    <rect x="636" y="24" width="540" height="512" rx="26" fill="url(#bright)" stroke="#1b6f8a" stroke-width="2"/>
+    <text x="906" y="66" text-anchor="middle" fill="#d6fbff" font-size="22" font-weight="800" letter-spacing="3">HOOKED &amp; LEARNING</text>
+
+    <!-- screen / board with play button -->
+    <rect x="746" y="100" width="320" height="150" rx="14" fill="#0b1020" stroke="#67e8f9" stroke-width="4"/>
+    <circle cx="906" cy="175" r="40" fill="#67e8f9"/>
+    <path d="M893 153 l34 22 l-34 22Z" fill="#0b1020"/>
+    <text x="906" y="232" text-anchor="middle" fill="#9ad8ff" font-size="13" font-weight="700" letter-spacing="2">NOW PLAYING</text>
+    <!-- sparkles -->
+    <g fill="#ffd567">
+      <path d="M712 130 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5Z"/>
+      <path d="M1106 150 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4Z"/>
+      <path d="M1120 300 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4Z"/>
+    </g>
+
+    <!-- three engaged kids -->
+    <!-- kid 1: hand raised -->
+    <g>
+      <rect x="700" y="404" width="150" height="20" rx="6" fill="#13506a"/>
+      <rect x="716" y="424" width="13" height="74" fill="#0e3f54"/>
+      <rect x="822" y="424" width="13" height="74" fill="#0e3f54"/>
+      <path d="M742 404 q33 -50 66 0Z" fill="#ef6f6f"/>
+      <rect x="800" y="300" width="14" height="70" rx="7" fill="#ef6f6f" transform="rotate(18 807 335)"/>
+      <circle cx="822" cy="300" r="9" fill="#f1c9a5"/>
+      <circle cx="775" cy="338" r="30" fill="#f1c9a5"/>
+      <path d="M745 330 q30 -34 60 0 q2 -26 -30 -26 q-32 0 -30 26Z" fill="#3a2c1d"/>
+      <circle cx="763" cy="338" r="4" fill="#2c2c2c"/><circle cx="787" cy="338" r="4" fill="#2c2c2c"/>
+      <path d="M762 352 q13 12 26 0" stroke="#9a5a45" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+    <!-- kid 2: leaning in, big smile -->
+    <g>
+      <rect x="858" y="404" width="150" height="20" rx="6" fill="#13506a"/>
+      <rect x="874" y="424" width="13" height="74" fill="#0e3f54"/>
+      <rect x="980" y="424" width="13" height="74" fill="#0e3f54"/>
+      <path d="M900 404 q33 -52 66 0Z" fill="#f5b942"/>
+      <circle cx="933" cy="334" r="31" fill="#e8b487"/>
+      <path d="M901 324 q32 -34 64 0 q2 -28 -32 -28 q-32 0 -32 28Z" fill="#22160d"/>
+      <circle cx="921" cy="334" r="4" fill="#2c2c2c"/><circle cx="945" cy="334" r="4" fill="#2c2c2c"/>
+      <path d="M919 348 q14 14 28 0" stroke="#9a6a45" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+    <!-- kid 3: hand raised -->
+    <g>
+      <rect x="1016" y="404" width="138" height="20" rx="6" fill="#13506a"/>
+      <rect x="1030" y="424" width="13" height="74" fill="#0e3f54"/>
+      <rect x="1128" y="424" width="13" height="74" fill="#0e3f54"/>
+      <path d="M1052 404 q31 -50 62 0Z" fill="#5bc0a8"/>
+      <rect x="1100" y="298" width="14" height="70" rx="7" fill="#5bc0a8" transform="rotate(-16 1107 333)"/>
+      <circle cx="1098" cy="298" r="9" fill="#f1c9a5"/>
+      <circle cx="1083" cy="336" r="29" fill="#f1c9a5"/>
+      <path d="M1054 328 q29 -32 58 0 q2 -26 -29 -26 q-31 0 -29 26Z" fill="#3a2c1d"/>
+      <circle cx="1071" cy="336" r="4" fill="#2c2c2c"/><circle cx="1094" cy="336" r="4" fill="#2c2c2c"/>
+      <path d="M1070 350 q13 12 26 0" stroke="#9a5a45" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>
