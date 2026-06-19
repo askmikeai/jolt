@@ -7,6 +7,7 @@
     "course_title": { "type": "string", "description": "Shown in the top bar and landing hero." },
     "tagline": { "type": "string", "description": "Short kicker above the title (default: 'Informative entertainment')." },
     "course_blurb": { "type": "string", "description": "One engaging paragraph for the landing page." },
+    "site_url": { "type": "string", "format": "uri", "description": "Public base URL of the deployed site (e.g. https://my-course.vercel.app). Used to make Open Graph image/URLs absolute so shared links show a WhatsApp-style preview." },
     "voice_id": { "type": "string", "description": "ElevenLabs voice id (default: Rachel, a clear stock narrator)." },
     "tempo": { "type": "number", "description": "Narration speed-up factor (default 1.16).", "minimum": 1.0, "maximum": 1.5 },
     "lessons": {

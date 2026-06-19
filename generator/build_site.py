@@ -96,6 +96,35 @@ def fetch_link_preview(url, dest_dir, tag):
     return prev
 
 
+def _og(title, desc, page_url, image_url):
+    """Open Graph + Twitter Card tags so shared links (WhatsApp, iMessage,
+    Slack, X, Facebook) render a rich preview. image_url should be absolute."""
+    t, d = html.escape(title), html.escape(desc or "")
+    tags = [
+        f'<meta property="og:title" content="{t}">',
+        f'<meta property="og:description" content="{d}">',
+        '<meta property="og:type" content="website">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        f'<meta name="twitter:title" content="{t}">',
+        f'<meta name="twitter:description" content="{d}">',
+    ]
+    if page_url:
+        tags.append(f'<meta property="og:url" content="{page_url}">')
+    if image_url:
+        tags += [
+            f'<meta property="og:image" content="{image_url}">',
+            '<meta property="og:image:width" content="1920">',
+            '<meta property="og:image:height" content="1080">',
+            f'<meta property="og:image:alt" content="{t}">',
+            f'<meta name="twitter:image" content="{image_url}">',
+        ]
+    return "\n".join(tags)
+
+
+def _abs(base, rel):
+    return f"{base}/{rel}" if (base and rel) else (rel or "")
+
+
 def _nav(lessons, active):
     out = []
     for l in lessons:
@@ -114,10 +143,15 @@ def _lesson_page(spec, lessons, data):
             if n > 1 else "<span></span>")
     nxt = (f'<a class="primary" href="lesson_{n+1}.html">Next lesson &rarr;</a>'
            if n < len(lessons) else '<a class="primary" href="index.html">Finish &rarr;</a>')
+    base = spec.get("site_url", "").rstrip("/")
+    og = _og(f"Lesson {n}: {data['title']} — {spec['course_title']}",
+             data.get("subtitle", ""), _abs(base, f"lesson_{n}.html"),
+             _abs(base, data.get("poster", "")))
     return f"""<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lesson {n}: {html.escape(data['title'])} &mdash; {html.escape(spec['course_title'])}</title>
+{og}
 <link rel="stylesheet" href="assets/style.css"></head>
 <body>
 <header class="topbar"><a class="brand" href="index.html">{html.escape(spec['course_title'])}</a>
@@ -168,10 +202,14 @@ def _index_page(spec, lessons, datas):
     nsrc = len({s["url"] for d in datas for s in d.get("sources", [])})
     blurb = spec.get("course_blurb", "")
     tagline = spec.get("tagline", "Informative entertainment")
+    base = spec.get("site_url", "").rstrip("/")
+    cover = next((d.get("poster") for d in datas if d.get("poster")), "")
+    og = _og(spec["course_title"], blurb, base, _abs(base, cover))
     return f"""<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(spec['course_title'])}</title>
+{og}
 <link rel="stylesheet" href="assets/style.css"></head>
 <body class="home">
 <div class="hero">

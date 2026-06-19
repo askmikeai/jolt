@@ -71,6 +71,9 @@ spans, then wraps it in a deployable static site. You (the agent) write the cour
    open build/index.html              # local preview
    cd build && vercel --prod --yes    # deploy the static site
    ```
+   For rich link previews when the URL is shared (WhatsApp, iMessage, Slack, X),
+   set `"site_url"` in the spec to the deployed base URL and re-render — the pages
+   get Open Graph / Twitter Card tags with an absolute poster image.
 
 ## Notes
 
