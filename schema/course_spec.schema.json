@@ -31,7 +31,18 @@
                 "caption": { "type": "string", "description": "One-line thesis for the beat (the cyan caption)." },
                 "narration": { "type": "string", "description": "Spoken narration; plain English, punchy. ~120-160 words." },
                 "url": { "type": "string", "format": "uri", "description": "Real source to show on-screen and cite (becomes a link preview)." },
-                "query": { "type": "string", "description": "Image-search cue describing the ideal diagram for this beat." }
+                "query": { "type": "string", "description": "Image-search cue describing the ideal diagram for this beat." },
+                "visual": {
+                  "type": "object",
+                  "description": "Optional per-beat visual directive. If omitted, a topical photo is used (AI art when no relevant photo is found).",
+                  "properties": {
+                    "type": { "type": "string", "enum": ["auto", "photo", "flow", "art", "person"], "description": "'photo' = relevance-QA'd web photo; 'flow' = flow chart from `nodes`; 'art' = AI illustration (professor-framed prompt); 'person' = portrait slide; 'auto' = pick automatically." },
+                    "nodes": { "type": "array", "items": { "type": "string" }, "description": "Ordered 2-5 step labels for a flow chart (type=flow)." },
+                    "direction": { "type": "string", "enum": ["lr", "td"], "description": "Flow chart layout: left-to-right or top-down (optional)." },
+                    "prompt": { "type": "string", "description": "Override prompt for AI art (type=art)." },
+                    "people": { "type": "array", "description": "People to show. Each item is a name string, or { name, image } with a verified portrait URL.", "items": { "type": ["string", "object"] } }
+                  }
+                }
               }
             }
           }

@@ -14,8 +14,11 @@ clickable transcripts, chapters, and rich source link previews.
 For each lesson:
 - 🎙️ **ElevenLabs narration** at a brisk pace (cached, so re-renders don't re-bill).
 - 🖼️ **A new on-screen card every ~15–20s** — key term, caption, the exact line
-  being spoken, a real source diagram (scraped) or a generated motif, plus the
-  on-screen citation URL. Motifs rotate so nothing looks repetitive.
+  being spoken, the on-screen citation URL, and a **per-beat visual** chosen by
+  type: a relevance-QA'd **web photo**, a drawn **flow chart** (for processes &
+  relationships), an **AI illustration** (for abstract ideas, professor-framed
+  prompt), or a **person's portrait**. Visuals are fetched/generated in parallel;
+  off-topic photos are rejected and fall back to AI art (drawn motif is last resort).
 - 🎧 **A synthesized lo-fi bed** that cycles **3–4 distinct grooves per video**
   (no copyrighted audio) at 16% under the voice.
 - 🌐 **A deployable static site**: video player + auto-scrolling transcript you can

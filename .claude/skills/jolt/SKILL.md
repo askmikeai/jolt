@@ -43,11 +43,36 @@ spans, then wraps it in a deployable static site. You (the agent) write the cour
              "caption": "one-line thesis (the cyan caption)",
              "narration": "what the narrator says for this beat — plain English",
              "url": "https://a real source to show + cite",
-             "query": "image-search cue for this beat" }
+             "query": "image-search cue for this beat",
+             "visual": { "type": "photo|flow|art|person" } }
          ] }
      ]
    }
    ```
+
+   **Pick a `visual.type` per beat (this is what makes it not look generic):**
+   - `photo` (default) — a real, topical photo. Set `query` to a **concrete,
+     photographable subject** ("Bank of England building", not "monetary policy").
+     Web results are QA'd for relevance; off-topic hits are rejected and the beat
+     falls back to AI art, so you never get a random unrelated image.
+   - `flow` — a flow chart. Use it whenever the beat describes a **process,
+     sequence, or relationship** (e.g. "sell bond → get cash → buy back +interest",
+     a hierarchy, a feedback loop). Provide `"nodes": ["step 1", "step 2", ...]`
+     (2–5 short labels) and optional `"direction": "lr"|"td"`.
+   - `art` — an AI-generated illustration for **abstract/evocative** ideas with no
+     good photo. The prompt is auto-framed as *"You are a professor explaining X as
+     simply as possible…"*; override with `"prompt": "..."`. Keyless by default
+     (set `OPENAI_API_KEY` to use a higher-fidelity model instead).
+   - `person` — show someone's face. Add `"people": ["Full Name"]` on **any** beat
+     to overlay a labeled portrait inset, or `type:"person"` for a full portrait
+     slide. Auto-fetch is Wikipedia-only and **safe for clearly notable people**;
+     for niche figures (or common names) pass a verified URL:
+     `"people": [{ "name": "Jane Doe", "image": "https://…/jane.jpg" }]` — otherwise
+     no face is shown (never a wrong one).
+
+   When `visual` is omitted, a topical photo is used (AI art if none is relevant).
+   **Decide the mix as you author:** flow charts for mechanics, photos for concrete
+   things and places, art for abstractions, portraits when you introduce a person.
 
 3. **Write narration like a great explainer** (this is what makes it not boring):
    - Short, punchy sentences. Plain English. Concrete examples.
@@ -79,9 +104,13 @@ spans, then wraps it in a deployable static site. You (the agent) write the cour
 
 - **Cost:** ElevenLabs bills per character of narration. ~6 lessons ≈ a few
   minutes of audio each. Warn the user before large runs.
-- **Visuals:** each beat's `url` is scraped for a real diagram (og:image); when
-  none is usable, a clean generated motif card is drawn instead. Cards rotate
-  motifs so consecutive frames always look different.
+- **Visuals:** every beat resolves to a real image, chosen by `visual.type`
+  (above): a relevance-QA'd web photo, a drawn flow chart, an AI illustration, or
+  a person's portrait. Beat visuals are fetched/generated **in parallel**. Photo
+  search uses keyless sources (Wikipedia, Wikimedia Commons, Openverse) with a
+  metadata relevance check, then a query-simplification retry, then AI-art
+  fallback; the drawn motif card is only a last resort. The page `url` og:image is
+  still used as a secondary source.
 - **Music:** a lo-fi bed is synthesized (no external/copyright audio) and cycles
   3-4 distinct grooves per video to hold attention.
 - **Color:** the site theme matches the askmikeai.com palette (charcoal +
