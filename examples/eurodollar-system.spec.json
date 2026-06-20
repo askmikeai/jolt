@@ -1,0 +1,454 @@
+{
+  "course_title": "The Eurodollar System",
+  "tagline": "The hidden money that runs the world",
+  "course_blurb": "There's a multi-trillion-dollar money system that no central bank prints, no government controls, and most people have never heard of. It's the real plumbing behind global finance — and when it clogs, the whole world feels it. We unpack the Eurodollar System through the lenses of Jeff Snider, Joseph Wang, Perry Mehrling, Zoltan Pozsar, and the BIS: where it came from, how banks conjure dollars offshore, why it keeps breaking, and what it means for everyone who uses money.",
+  "voice_id": "21m00Tcm4TlvDq8ikWAM",
+  "tempo": 1.16,
+  "lessons": [
+    {
+      "title": "The Money You've Never Heard Of",
+      "subtitle": "What a Eurodollar actually is",
+      "beats": [
+        {
+          "term": "A hidden system",
+          "caption": "Most dollars in the world aren't printed by the Fed.",
+          "narration": "Welcome to the Eurodollar System, maybe the most important thing in global finance that almost nobody talks about. Here's the shock to start with: most of the dollars in the world were never printed by the Federal Reserve. They aren't paper. They aren't physical. They're ledger entries, dollars created by private banks operating outside the United States. The analyst Jeff Snider calls this a hidden monetary system that quietly runs the world. Joseph Wang, a former Fed trader, simply calls it the offshore dollar system. Whatever you call it, it's enormous, it's private, and when it works you never notice. When it breaks, everybody notices. So let's pull back the curtain.",
+          "url": "https://www.macrovoices.com/podcast-transcripts/548-jeff-snider-eurodollar-system-overview",
+          "query": "New York Stock Exchange trading floor",
+          "visual": {
+            "type": "art",
+            "prompt": "a vast hidden web of glowing dollar flows beneath the visible financial world, like an iceberg of money under the surface"
+          }
+        },
+        {
+          "term": "Not the euro",
+          "caption": "A Eurodollar is just a U.S. dollar held outside the U.S.",
+          "narration": "First, let's kill a confusion. A Eurodollar has nothing to do with the euro currency. The name is older than the euro. A Eurodollar is simply a U.S. dollar deposit held in a bank outside the United States. A dollar account in London, in Tokyo, in the Cayman Islands. The euro prefix just meant offshore. So when a Japanese bank holds dollars, or a London bank lends dollars to a Brazilian company, those are Eurodollars. Same dollar you know, just living abroad, outside American borders and outside direct American banking rules. That one fact, dollars that live overseas, is the seed the entire system grows from.",
+          "url": "https://popula.com/2018/08/15/wtf-is-a-eurodollar-really/",
+          "query": "US one dollar bill banknote closeup",
+          "visual": {
+            "type": "photo"
+          }
+        },
+        {
+          "term": "Dollars as IOUs",
+          "caption": "Bank money isn't cash — it's a promise to pay.",
+          "narration": "Here's the key mental shift. When you see a balance in a bank account, that's not cash sitting in a vault. It's a promise. The bank owes you that money. Economist Perry Mehrling describes all of this through what he calls the money view: money is a hierarchy of IOUs, promises to pay, stacked on top of each other. At the very top sits the most trusted money, like Federal Reserve dollars and Treasury bonds. Below that sit bank deposits, which are promises to deliver that top money on demand. A Eurodollar is one of these promises, issued by a bank outside the U.S. It's a dollar-denominated IOU. Most of the time, a promise of a dollar works exactly like a dollar. Until, suddenly, it doesn't.",
+          "url": "https://sites.bu.edu/perry/files/2019/04/Essential-hybridity.pdf",
+          "query": "old bank ledger accounting book",
+          "visual": {
+            "type": "flow",
+            "nodes": [
+              "Top: Federal Reserve dollars & Treasuries",
+              "Middle: bank deposits — promises to pay",
+              "Bottom: Eurodollars — offshore IOUs"
+            ],
+            "direction": "td"
+          }
+        },
+        {
+          "term": "Why offshore",
+          "caption": "Outside U.S. borders means outside U.S. banking rules.",
+          "narration": "So why does it matter that these dollars live offshore? Because location decides the rules. A dollar deposit inside the U.S. falls under Federal Reserve regulation, reserve requirements, deposit insurance, interest-rate caps. Move that same dollar to a bank in London, and most of those rules don't apply. That's the magic and the danger. Offshore, banks could pay higher interest, hold less in reserve, and create dollar credit far more freely than they ever could at home. Jeff Snider's core point is that this let the system expand on its own, with no gold backing it and no single government watching it. Dollars could be conjured almost at will, an ocean away from the people supposedly in charge of the dollar.",
+          "url": "https://eurodollaruniversity.substack.com/p/choice-is-an-illusion",
+          "query": "City of London financial district skyline",
+          "visual": {
+            "type": "photo"
+          }
+        },
+        {
+          "term": "Bigger than you think",
+          "caption": "The offshore dollar system is measured in tens of trillions.",
+          "narration": "Just how big is this? Joseph Wang estimates there are roughly ten trillion dollars of liabilities sitting in foreign banks. And that's only the part you can see on balance sheets. The Bank for International Settlements, the central bank for central banks, found tens of trillions more in dollar obligations hidden in foreign-exchange swaps that don't even show up in standard debt statistics. We'll come back to that hidden mountain later. For now, just hold the scale in your head. This offshore dollar system isn't a side market. By size, it is the global dollar. The dollars in your country's banking system were very likely created out there, not here.",
+          "url": "https://www.bis.org/publ/qtrpdf/r_qt2212h.pdf",
+          "query": "stacks of hundred dollar bills cash",
+          "visual": {
+            "type": "photo"
+          }
+        },
+        {
+          "term": "Lesson 1 recap",
+          "caption": "Takeaways: offshore, private, and bigger than the official money.",
+          "narration": "Let's lock in Lesson One. Three takeaways. One: a Eurodollar is just a U.S. dollar held outside the United States, and it has nothing to do with the euro currency. Two: these dollars are mostly private IOUs, promises created by banks, not paper printed by the Fed, and they sit in Perry Mehrling's hierarchy of money below the top-tier government dollar. Three: because they live offshore, they escaped most U.S. rules, which let them multiply into a system worth tens of trillions, larger than the official money itself. And one question to carry forward: if no single government created this system, then who did, and why? That's exactly where Lesson Two begins, with a strange story involving the Soviet Union and a bank in London.",
+          "url": "https://www.bankless.com/podcast/who-really-controls-the-dollar-jeff-snider",
+          "query": "globe world map global finance",
+          "visual": {
+            "type": "photo"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Born in the Cold War",
+      "subtitle": "How the offshore dollar was accidentally invented",
+      "beats": [
+        {
+          "term": "An accidental birth",
+          "caption": "Nobody designed the Eurodollar System. It emerged.",
+          "narration": "Welcome to Lesson Two. The strangest thing about the Eurodollar System is that no one designed it. There was no treaty, no founding act of Congress, no master plan. It emerged, out of the cracks between regulations, during the Cold War. Understanding that accidental birth explains the system's whole personality: clever, opportunistic, and beyond anyone's control. Historian Catherine Schenk and others trace its beginnings to the 1950s in London. So let's go back to a world of capital controls, fixed exchange rates, and deep mutual suspicion between East and West.",
+          "url": "https://www.cambridge.org/core/journals/journal-of-institutional-economics/article/evolution-of-the-offshore-usdollar-system-past-present-and-four-possible-futures/B36ED9082CECE54F3F5B8E8F40D15148",
+          "query": "City of London street 1950s black and white",
+          "visual": {
+            "type": "art",
+            "prompt": "money emerging on its own from the cracks between nations on a Cold War era world map"
+          }
+        },
+        {
+          "term": "The Soviet spark",
+          "caption": "The USSR wanted dollars — but not inside U.S. banks.",
+          "narration": "Here's the famous origin story. In the 1950s, the Soviet Union needed U.S. dollars to trade on world markets. But they were terrified of holding those dollars inside American banks. If the Cold War turned hot, Washington could freeze their accounts overnight. Their solution: keep the dollars, but park them in Soviet-controlled banks in Europe. Around 1957, money moved into Moscow Narodny Bank in London and a Soviet-owned bank in Paris. The Paris bank's telex address was EUROBANK, and the story goes that this is where the name Eurodollar came from. Communist distrust of American banks, oddly enough, helped light the fuse of the world's most powerful capitalist money system.",
+          "url": "https://en.wikipedia.org/wiki/Moscow_Narodny_Bank",
+          "query": "Moscow Kremlin Red Square",
+          "visual": {
+            "type": "photo"
+          }
+        },
+        {
+          "term": "London's quiet hustle",
+          "caption": "British banks turned regulatory gaps into a business.",
+          "narration": "The Soviets supplied a spark, but London supplied the fire. British banks spotted an opportunity. As early as 1955, Midland Bank realized it could attract dollar deposits by paying interest above the limits American regulators imposed at home. And the Bank of England, eager to keep London a global financial center after the empire faded, quietly looked the other way. Dollars weren't Britain's currency, so British regulators felt little need to police them. American regulators couldn't reach across the ocean. So the dollars floated in a regulatory no-man's-land, and London happily became their home. This is the pattern Jeff Snider stresses again and again: the system grows wherever rules are thin.",
+          "url": "https://www.tandfonline.com/doi/abs/10.1080/00076791.2023.2202909",
+          "query": "Bank of England building London",
+          "visual": {
+            "type": "photo"
+          }
+        },
+        {
+          "term": "American rules, pushed out",
+          "caption": "U.S. restrictions shoved dollar business overseas.",
+          "narration": "Then America accidentally poured gas on the fire. In the 1960s, the U.S. had a rule called Regulation Q that capped the interest banks could pay on deposits. It also added taxes and controls to discourage money from leaving the country. The intent was to keep dollars at home. The effect was the opposite. Banks and companies realized they could simply do their dollar business in London instead, free of the caps and taxes. Every restriction Washington added made the offshore market more attractive. American banks themselves opened London branches to join in. The U.S. was, without meaning to, exporting its own currency's growth engine overseas.",
+          "url": "https://en.wikipedia.org/wiki/Eurodollar",
+          "query": "vintage US dollar banknotes 1960s",
+          "visual": {
+            "type": "flow",
+            "nodes": [
+              "U.S. caps deposit interest (Reg Q)",
+              "Dollar business shifts to London",
+              "Offshore market booms"
+            ],
+            "direction": "lr"
+          }
+        },
+        {
+          "term": "Triffin's warning",
+          "caption": "To supply the world with dollars, America must run deficits.",
+          "narration": "Behind all this sat a deep structural problem economist Robert Triffin spotted in 1960, now called the Triffin Dilemma. If the world uses your currency as its reserve, you have to supply the world with that currency. And the main way to ship dollars out into the world is to run persistent trade deficits, buying more than you sell. But the more dollars you pump out, the more you flood the world with your IOUs, eventually straining confidence in the currency itself. The Eurodollar market became the release valve for this pressure, a way to manufacture dollar liquidity offshore that the U.S. itself wasn't printing. Triffin's tension, supply the world or protect your currency, still haunts the dollar today.",
+          "url": "https://en.wikipedia.org/wiki/Triffin_dilemma",
+          "query": "container ship cargo port trade",
+          "visual": {
+            "type": "flow",
+            "nodes": [
+              "The world needs dollars to trade",
+              "U.S. runs deficits to supply them",
+              "A flood of dollars erodes confidence"
+            ],
+            "direction": "td"
+          }
+        },
+        {
+          "term": "From trickle to flood",
+          "caption": "By the 1980s, offshore dollars were the backbone of finance.",
+          "narration": "Put it together and you get an explosion. Soviet caution, British ingenuity, American over-regulation, and a structural hunger for dollars worldwide. Through the 1960s and 70s the market grew relentlessly. The 1973 oil shock added rocket fuel, as oil-producing nations earned mountains of dollars, petrodollars, and recycled them through London banks. By the 1980s, Jeff Snider notes, this offshore dollar system had quietly become the backbone of global finance. With no gold constraint and no national jurisdiction, banks could create dollar credit on a scale the world had never seen. A Cold War workaround had become the central nervous system of the world economy.",
+          "url": "https://eurodollaruniversity.substack.com/p/choice-is-an-illusion",
+          "query": "oil tanker ship ocean",
+          "visual": {
+            "type": "art",
+            "prompt": "a massive oil supertanker ship crossing the open ocean under a dramatic sky, petrodollars era"
+          }
+        },
+        {
+          "term": "Lesson 2 recap",
+          "caption": "Takeaways: no designer, regulatory gaps, and Triffin's tension.",
+          "narration": "Let's lock in Lesson Two. Three takeaways. One: nobody designed the Eurodollar System. It emerged from the gaps between national regulations during the Cold War, sparked by Soviets parking dollars in London. Two: it grew precisely because of restrictions. Rules like Regulation Q pushed dollar business offshore, where British tolerance let it flourish. Three: underneath sat Triffin's Dilemma, the world's endless hunger for dollars that the U.S. couldn't satisfy alone, and the offshore market filled the gap. One question before we move on: if banks out there can create dollars almost at will, how exactly do they do it? In Lesson Three, we open the machine and watch a dollar get conjured from nothing.",
+          "url": "https://www.cambridge.org/core/journals/journal-of-institutional-economics/article/evolution-of-the-offshore-usdollar-system-past-present-and-four-possible-futures/B36ED9082CECE54F3F5B8E8F40D15148",
+          "query": "vintage stock ticker tape machine",
+          "visual": {
+            "type": "flow",
+            "direction": "td",
+            "nodes": [
+              "Nobody designed it — it emerged in the Cold War",
+              "Restrictions like Reg Q pushed dollars offshore",
+              "Triffin's tension: the world's endless dollar hunger"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "How Banks Conjure Dollars",
+      "subtitle": "Ledger money, collateral, and the plumbing",
+      "beats": [
+        {
+          "term": "Money from a keystroke",
+          "caption": "When a bank lends, it creates new money — it doesn't move it.",
+          "narration": "Welcome to Lesson Three, the heart of the machine. Here's the idea that breaks most people's brains: when a bank makes a loan, it does not lend out someone else's savings. It creates new money on the spot. It types a number into your account, and that number is a brand-new deposit, a brand-new dollar IOU. The Bank of England itself has confirmed this is how modern banking works. Now move that power offshore, beyond reserve rules and gold, and you see Jeff Snider's point. A London or Tokyo bank can create a dollar simply by writing the loan. No vault of cash required. Dollars, in this world, are made of credit and trust.",
+          "url": "https://www.macrovoices.com/podcast-transcripts/548-jeff-snider-eurodollar-system-overview",
+          "query": "businessman signing loan contract document",
+          "visual": {
+            "type": "flow",
+            "nodes": [
+              "Bank makes a loan",
+              "A brand-new deposit appears",
+              "A dollar created from nothing"
+            ],
+            "direction": "lr"
+          }
+        },
+        {
+          "term": "Wholesale, not retail",
+          "caption": "This system runs on banks funding banks, in huge sizes.",
+          "narration": "Forget the picture of you depositing a paycheck. The Eurodollar System runs on wholesale funding. That means giant institutions, banks, money-market funds, corporations, lending each other dollars in enormous, short-term chunks, often just overnight. Joseph Wang stresses how different this is from normal retail banking. There's no deposit insurance backstopping it, and the money can vanish in an instant. A bank might fund long-term loans using money it has to re-borrow every single morning. When lenders are calm, it's smooth and cheap. When lenders get scared and pull their cash, a bank can go from healthy to desperate in hours. That fragility is baked into the design.",
+          "url": "https://fedguy.com/hidden-to-market/",
+          "query": "financial trading desk multiple monitors",
+          "visual": {
+            "type": "art",
+            "prompt": "a wall of glowing financial trading screens and monitors on a wholesale trading floor, blue light, no people"
+          }
+        },
+        {
+          "term": "Collateral is king",
+          "caption": "Trust is replaced by pledged assets — usually Treasuries.",
+          "narration": "If you're lending billions overnight to a bank you can't fully trust, you demand security. That security is collateral. The borrower pledges a safe asset, and if they fail to repay, the lender keeps it. The gold standard of collateral is U.S. Treasury bonds, the safest IOU in Mehrling's hierarchy. This is why Treasuries are so central. They're not just government debt, they're the grease in the global lending machine. Jeff Snider argues collateral, not the Federal Reserve, is what really governs how much the system can lend. Plenty of good collateral, credit flows freely. Good collateral scarce or damaged, and lending seizes up, no matter what central banks want.",
+          "url": "https://www.financialresearch.gov/working-papers/files/OFRwp2014-04_Pozsar_ShadowBankingTheMoneyView.pdf",
+          "query": "US Treasury bond certificate paper",
+          "visual": {
+            "type": "photo"
+          }
+        },
+        {
+          "term": "Repo: the engine room",
+          "caption": "Repo turns a bond into overnight cash, and back again.",
+          "narration": "The mechanism that ties cash and collateral together is called repo, short for repurchase agreement. It sounds complex but it's simple. I sell you a Treasury bond today and promise to buy it back tomorrow at a tiny bit more. In plain terms, I borrow cash overnight and hand you the bond as security. The tiny price difference is the interest. Repo is the beating engine room of the whole system, trillions of dollars of it every day, recycling the same safe bonds over and over to fund the world. Zoltan Pozsar, who spent years mapping this plumbing, treats repo as the place to watch. When repo strains, the whole financial system is about to cough.",
+          "url": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr458_July_2010_version.pdf",
+          "query": "Wall Street street sign New York",
+          "visual": {
+            "type": "flow",
+            "nodes": [
+              "Borrower sells a Treasury today",
+              "Lender hands over cash",
+              "Next day: buy it back, plus interest"
+            ],
+            "direction": "lr"
+          }
+        },
+        {
+          "term": "The price of dollars",
+          "caption": "LIBOR was the global price tag for offshore dollars.",
+          "narration": "Every market needs a price, and for decades the price of borrowing offshore dollars was LIBOR, the London Interbank Offered Rate. LIBOR was simply the interest rate banks charged each other for Eurodollars in London. Because so many dollars lived offshore, this single London rate ended up setting the cost of trillions in loans worldwide, from corporate debt to mortgages. When banks trusted each other, LIBOR sat calmly just above the Fed's rate. When fear spiked, LIBOR jumped, a thermometer for stress in the hidden dollar system. After a manipulation scandal, LIBOR has been retired and replaced by rates like SOFR, but for half a century, the world's dollars were priced in London.",
+          "url": "https://sites.bu.edu/perry/files/2019/04/Essential-hybridity.pdf",
+          "query": "Canary Wharf London financial skyline night",
+          "visual": {
+            "type": "photo"
+          }
+        },
+        {
+          "term": "Two tiers, one dollar",
+          "caption": "Onshore and offshore dollars must trade one-for-one — usually.",
+          "narration": "Now zoom out with Mehrling's money view. We really have two dollar systems. The onshore dollar, run by the Fed, and the offshore Eurodollar, run by private banks abroad. The whole game depends on keeping them at par, meaning one offshore dollar always equals one onshore dollar. Most of the time, arbitrage holds that line. But Mehrling points out that par is a promise, not a law of nature. The gap between offshore and onshore dollar rates is the pressure gauge. When offshore dollars suddenly cost much more than onshore ones, par is straining, and that signals a dollar shortage somewhere in the world. Hold that idea, because in the next lesson, par breaks.",
+          "url": "https://sites.bu.edu/perry/files/2019/04/Essential-hybridity.pdf",
+          "query": "currency exchange rates display board",
+          "visual": {
+            "type": "flow",
+            "nodes": [
+              "Onshore dollar — the Fed",
+              "held at par, one to one",
+              "Offshore eurodollar — banks"
+            ],
+            "direction": "lr"
+          }
+        },
+        {
+          "term": "Lesson 3 recap",
+          "caption": "Takeaways: credit money, wholesale funding, collateral, repo.",
+          "narration": "Let's lock in Lesson Three. Three takeaways. One: offshore banks create dollars as credit, simply by lending. There's no vault of cash behind them, only IOUs, trust, and collateral. Two: the system runs on fragile wholesale funding, banks borrowing huge sums short-term, secured by collateral, with Treasury bonds as the gold standard and repo as the daily engine. Three: it's really two dollar systems, onshore and offshore, held together at par, and the spread between them, once read through LIBOR, is the world's stress gauge. One question to sit with: if this entire machine depends on trust and good collateral, what happens the day the collateral goes bad and the trust evaporates? That's Lesson Four, when the system breaks.",
+          "url": "https://fedguy.com/about/",
+          "query": "stock market data screen numbers",
+          "visual": {
+            "type": "photo"
+          }
+        }
+      ]
+    },
+    {
+      "title": "When the Plumbing Bursts",
+      "subtitle": "2008, 2019, 2020 and the dollar shortage",
+      "beats": [
+        {
+          "term": "The day trust dies",
+          "caption": "The system's strength — credit and trust — is also its flaw.",
+          "narration": "Welcome to Lesson Four. Everything that makes the Eurodollar System powerful, credit, trust, leverage, collateral, is exactly what makes it fragile. When confidence is high, dollars flow cheaply across the planet. But the whole thing rests on a belief that tomorrow you can re-borrow and your collateral will hold its value. The moment that belief cracks, lenders yank their cash, collateral gets dumped, and the machine slams into reverse. Jeff Snider argues this isn't a bug that shows up once a decade. It's the system's true nature, exposed whenever stress hits. Let's walk through the three great bursts that proved his point.",
+          "url": "https://www.bankless.com/podcast/who-really-controls-the-dollar-jeff-snider",
+          "query": "stock market crash traders panic floor",
+          "visual": {
+            "type": "art",
+            "prompt": "a chain of trust snapping as a wave of panic spreads across a glowing financial network"
+          }
+        },
+        {
+          "term": "2008: collateral rots",
+          "caption": "Bad mortgage bonds poisoned the collateral the system ran on.",
+          "narration": "First, 2008. For years, the hunger for collateral had been so intense that banks manufactured their own, bundling subprime mortgages into bonds rated triple-A and using them to borrow. Jeff Snider's reading is that the housing bubble was, at its core, a collateral factory for the Eurodollar machine. Then homeowners began to default, and those bonds turned toxic. Suddenly nobody knew whose collateral was good. Lenders refused to roll over funding. Banks that relied on borrowing every morning couldn't. That, more than any single failed firm, is what froze global finance. It wasn't a shortage of paper dollars. It was a collapse of trust and collateral in the offshore dollar system.",
+          "url": "https://discoveryalert.com.au/jeff-snider-eurodollar-system-breakdown-dollar-shortage-gold/",
+          "query": "foreclosure for sale sign house",
+          "visual": {
+            "type": "flow",
+            "nodes": [
+              "Subprime loans bundled into AAA bonds",
+              "Pledged as collateral to borrow",
+              "Defaults make collateral toxic — funding freezes"
+            ],
+            "direction": "td"
+          }
+        },
+        {
+          "term": "The broken machine",
+          "caption": "Snider argues the system never fully healed after 2008.",
+          "narration": "Here's Jeff Snider's most provocative claim. The Eurodollar System never truly recovered from 2008. Before the crisis, offshore banks expanded dollar credit aggressively, eager to lend worldwide. After being burned, they pulled back and never regained their old appetite. The machine that once flooded the planet with dollars became cautious and constrained. Snider links this to the long, sluggish, low-growth, low-inflation decade that followed, not a flood of money, but a persistent hidden shortage of it. In his telling, all the central-bank stimulus you heard about couldn't fix it, because the Fed doesn't actually control this offshore system. It can only nudge it from the outside.",
+          "url": "https://www.macrovoices.com/podcast-transcripts/322-jeffrey-snider-eurodollar-university-part-4",
+          "query": "abandoned suburban house",
+          "visual": {
+            "type": "art",
+            "prompt": "a giant money machine rusted and jammed, gears stuck, running far slower than before"
+          }
+        },
+        {
+          "term": "2019: repo screams",
+          "caption": "Overnight borrowing rates suddenly spiked toward 10%.",
+          "narration": "Fast forward to September 2019. No recession, no obvious crisis, and yet the repo market suddenly seized. The cost to borrow cash overnight against rock-solid Treasury collateral spiked from around two percent toward ten. The engine room was screaming. There simply weren't enough available dollars to meet demand at a normal price. Zoltan Pozsar had been warning about exactly this kind of plumbing blockage, and Joseph Wang, watching from inside the Fed's world, detailed how the central bank had to rush cash back into repo to calm it. The lesson landed hard. Even in good times, the hidden dollar system can run dry without warning.",
+          "url": "https://fedguy.com/the-money-still-flows/",
+          "query": "Wall Street charging bull statue",
+          "visual": {
+            "type": "photo"
+          }
+        },
+        {
+          "term": "2020: the dollar squeeze",
+          "caption": "In the COVID panic, the world scrambled for dollars at any price.",
+          "narration": "Then March 2020. As the pandemic hit, the world did something revealing. Everyone scrambled for dollars at once. Foreign banks and companies with dollar debts needed dollars to pay them, and the offshore supply evaporated. The dollar didn't crash, it spiked violently, because a dollar shortage makes the dollar more expensive, not less. This is the counterintuitive heart of the whole system. Global panic equals dollars in demand. To stop the fire, the Federal Reserve opened swap lines, effectively lending dollars to other central banks so they could pass them to their own banks. The Fed had become, in Mehrling's words, the dealer of last resort for the entire world's dollars.",
+          "url": "https://www.bis.org/publ/qtrpdf/r_qt2212h.pdf",
+          "query": "empty city street during pandemic 2020",
+          "visual": {
+            "type": "photo"
+          }
+        },
+        {
+          "term": "The hidden mountain",
+          "caption": "The BIS found tens of trillions in off-balance-sheet dollar debt.",
+          "narration": "Why do these squeezes keep ambushing everyone? Because much of the system is literally invisible. The Bank for International Settlements, led by researchers like Claudio Borio and Robert McCauley, found a staggering pile of dollar obligations hidden inside foreign-exchange swaps, debt that doesn't appear in normal statistics. Their estimate of this off-balance-sheet dollar debt runs into the tens of trillions, by some measures over eighty trillion dollars in payment obligations worldwide. Regulators, the BIS admitted, are setting policy in a fog, unable to even see where the next dollar squeeze will erupt. You cannot manage what you cannot measure, and nobody can fully measure this.",
+          "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3041870",
+          "query": "iceberg underwater hidden",
+          "visual": {
+            "type": "art",
+            "prompt": "a colossal iceberg of hidden dollar debt, a small tip above the water and an enormous mass below the surface"
+          }
+        },
+        {
+          "term": "Lesson 4 recap",
+          "caption": "Takeaways: collateral collapse, recurring squeezes, the Fed's role.",
+          "narration": "Let's lock in Lesson Four. Three takeaways. One: the system breaks the same way every time, trust and collateral evaporate, funding freezes, and a dollar shortage erupts, as in 2008. Two: the breaks keep coming, the 2019 repo spike and the 2020 scramble showed that even without a recession the plumbing can run dry, which is why the Fed leans on swap lines and repo support. Three: much of the risk is invisible, with the BIS finding tens of trillions in hidden offshore dollar debt that nobody can fully track. And the strangest takeaway of all: a crisis makes the dollar go up, not down, because the world is short of dollars. One question for the finale: if this system keeps breaking, why do we still run on it, and what does it mean for you? That's Lesson Five.",
+          "url": "https://www.bis.org/press/p221205.htm",
+          "query": "Federal Reserve building Washington DC",
+          "visual": {
+            "type": "flow",
+            "nodes": [
+              "Trust and collateral evaporate",
+              "Funding freezes overnight",
+              "A global dollar shortage erupts"
+            ],
+            "direction": "lr"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Why It Matters to You",
+      "subtitle": "The dollar, the debate, and the future",
+      "beats": [
+        {
+          "term": "It's not far away",
+          "caption": "This hidden system reaches your job, your loans, your prices.",
+          "narration": "Welcome to the finale. It's tempting to file the Eurodollar System under abstract finance, something for traders in London. But it reaches straight into your life. The interest rate on your mortgage, the strength of your currency, whether your country can borrow, even whether your job survives a downturn, all of it ripples out from how freely dollars flow through this offshore network. When the hidden dollar system is healthy, credit is cheap and trade hums. When it seizes, recessions and currency crises follow, especially in emerging markets that borrowed in dollars they don't print. This isn't background plumbing. It's the floor you're standing on.",
+          "url": "https://www.macrovoices.com/podcast-transcripts/548-jeff-snider-eurodollar-system-overview",
+          "query": "house keys on mortgage document",
+          "visual": {
+            "type": "photo"
+          }
+        },
+        {
+          "term": "The dollar shortage thesis",
+          "caption": "Snider: the world is chronically short of dollars, not awash in them.",
+          "narration": "Jeff Snider's central thesis turns conventional wisdom upside down. Everyone worries about too many dollars, money-printing, inflation, the dollar collapsing. Snider argues the deeper, chronic problem is the opposite: a persistent dollar shortage. Since 2008, the offshore system that should supply the world with dollar credit has been damaged and stingy. That shortage, he says, shows up as weak global growth, recurring crises, and stubbornly low inflation across much of the last fifteen years. It also explains why the dollar tends to strengthen in every panic. The world is short a currency it depends on but cannot create. Whether or not you buy every detail, it's a powerful lens for reading the global economy.",
+          "url": "https://www.macrovoices.com/podcast-transcripts/322-jeffrey-snider-eurodollar-university-part-4",
+          "query": "strong US dollar currency rising",
+          "visual": {
+            "type": "flow",
+            "nodes": [
+              "Offshore dollar system stays damaged",
+              "The world is short of dollars",
+              "The dollar strengthens in every panic"
+            ],
+            "direction": "td"
+          }
+        },
+        {
+          "term": "A healthy debate",
+          "caption": "Smart people disagree about how decisive the system is.",
+          "narration": "Now, intellectual honesty. Not everyone weighs this system the same way. Jeff Snider treats the offshore dollar as the master key to almost everything, sometimes downplaying the Fed. Joseph Wang, coming from inside the Fed's trading desk, agrees the offshore system is huge and fragile but gives the central bank more genuine power to steer it. Perry Mehrling and Zoltan Pozsar map the plumbing in rigorous detail without always sharing Snider's gloom. And market-structure thinkers like Michael Green point out there's still no real alternative to the dollar, so for all its flaws, this system isn't going anywhere soon. The takeaway: the system is real and central, but its exact importance is a live, healthy debate.",
+          "url": "https://www.macrovoices.com/podcast-transcripts/888-mike-green-passive-investing-dynamics-inflation-vs-hyperinflation-digital-currencies-more",
+          "query": "economists panel conference discussion",
+          "visual": {
+            "type": "photo"
+          }
+        },
+        {
+          "term": "Why we're stuck with it",
+          "caption": "No challenger can match the dollar's depth and collateral.",
+          "narration": "So why not just replace it? People propose the euro, the Chinese yuan, gold, even Bitcoin. But here's the trap. The dollar's dominance rests on the deepest, most liquid market for safe collateral on Earth, U.S. Treasuries, and decades of habit and trust. As Michael Green notes, reserve-currency transitions are historically rare and usually violent, not smooth swaps. No challenger today offers anything close to the same depth of safe assets to borrow against. So even as the system strains and breaks, the world keeps rebuilding on the same foundation, because there's nowhere else big enough to stand. We're locked in, for now.",
+          "url": "https://www.cambridge.org/core/journals/journal-of-institutional-economics/article/evolution-of-the-offshore-usdollar-system-past-present-and-four-possible-futures/B36ED9082CECE54F3F5B8E8F40D15148",
+          "query": "banknotes various world currencies",
+          "visual": {
+            "type": "art",
+            "prompt": "a fan of banknotes from many countries spread out — US dollars, euros, British pounds, Japanese yen, Chinese yuan"
+          }
+        },
+        {
+          "term": "What to watch",
+          "caption": "Repo rates, swap lines, and dollar spikes are your early warnings.",
+          "narration": "You don't need a trading desk to read this system's health. Watch a few signals. First, repo and short-term funding rates, if they spike like 2019, the plumbing is straining. Second, Fed swap lines, when the Fed starts lending dollars to foreign central banks, the offshore system is gasping. Third, a sharply rising dollar during global stress, that's the world scrambling for dollars it can't make. And listen for the word collateral. When analysts fret that good collateral is scarce, the lending machine is tightening. These are the early-warning lights on a system most news never mentions by name. Now you'll recognize them when they flash.",
+          "url": "https://fedguy.com/the-money-still-flows/",
+          "query": "financial dashboard trading screens",
+          "visual": {
+            "type": "flow",
+            "nodes": [
+              "Repo rates spike",
+              "The Fed opens swap lines",
+              "The dollar surges under stress"
+            ],
+            "direction": "lr"
+          }
+        },
+        {
+          "term": "The big picture",
+          "caption": "A private, offshore, accidental system quietly runs the world.",
+          "narration": "Step all the way back. The dollar you think of as government money is, in its largest form, a private creation, made offshore by banks, governed by collateral and trust, born by accident in the Cold War, and watched over by no one fully in charge. It carries the entire global economy on its back, and it breaks, predictably, whenever fear strikes. Jeff Snider, Joseph Wang, Perry Mehrling, Zoltan Pozsar, and the BIS researchers spent careers dragging this hidden system into the light. The single most valuable thing you can take away is simply knowing it exists, because once you see the Eurodollar System, a lot of confusing headlines about money suddenly start to make sense.",
+          "url": "https://eurodollaruniversity.substack.com/p/choice-is-an-illusion",
+          "query": "city skyline lights at night global",
+          "visual": {
+            "type": "art",
+            "prompt": "the whole globe at night wired together by glowing golden threads of dollars connecting every city"
+          }
+        },
+        {
+          "term": "Course recap",
+          "caption": "Takeaways: offshore credit money, fragile by design, and quietly supreme.",
+          "narration": "Let's lock in the whole course. Three final takeaways. One: the Eurodollar System is the vast, private, offshore network of dollar credit, bigger than the official money supply, created by banks abroad, not printed by the Fed. Two: it was born by accident in the Cold War, runs on wholesale funding, collateral, and repo, and is fragile by design, breaking in 2008, 2019, and 2020 in the same way each time. Three: it makes the dollar strengthen in crises, it underpins the entire global economy, and despite its flaws there's no replacement in sight. The final question to carry with you: now that you can see the hidden money that runs the world, what headline will you read differently tomorrow? Thanks for taking the course.",
+          "url": "https://www.bankless.com/podcast/who-really-controls-the-dollar-jeff-snider",
+          "query": "US hundred dollar bill macro closeup",
+          "visual": {
+            "type": "photo"
+          }
+        }
+      ]
+    }
+  ]
+}

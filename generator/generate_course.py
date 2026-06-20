@@ -22,12 +22,15 @@ import argparse
 import json
 import os
 import re
+from urllib.parse import quote
 import subprocess
+import time
 from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 import requests
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 from scipy.io import wavfile
 from scipy.signal import butter, lfilter
 
@@ -157,6 +160,494 @@ def download_image(url, tag, workdir):
             result = None
     _image_cache[url] = result
     return result
+
+
+# --- Real photo search driven by each beat's `query` (no API key needed) ----
+# Keeps visuals topical for ANY subject. Every candidate is QA'd for relevance
+# against the query (title/tags must overlap) so unrelated stock images are
+# rejected -> the caller then falls back to on-topic AI art. Tries several
+# keyless sources and progressively simpler query variants.
+_query_cache = {}
+_UA = {"User-Agent": "JoltCourseBuilder/1.0 (educational course generator)"}
+_STOP = {"the", "and", "for", "with", "from", "that", "this", "into", "over",
+         "of", "in", "on", "at", "to", "a", "an", "by", "as", "is", "are",
+         "closeup", "close", "up", "photo", "image", "picture", "view"}
+
+
+def _tokens(text):
+    return {w for w in re.findall(r"[a-z0-9]{3,}", (text or "").lower())
+            if w not in _STOP}
+
+
+def _is_relevant(meta_text, query):
+    """Require the candidate's metadata to share enough meaningful words with
+    the query. Stricter for longer queries; rejects 'completely unrelated'."""
+    q = _tokens(query)
+    if not q:
+        return True
+    overlap = len(q & _tokens(meta_text))
+    need = 2 if len(q) >= 4 else 1
+    return overlap >= need
+
+
+def _try_download(img_url, dest, min_w=480, min_h=320):
+    try:
+        if img_url.startswith("//"):
+            img_url = "https:" + img_url
+        r = requests.get(img_url, timeout=25, headers=_UA)
+        r.raise_for_status()
+        ct = r.headers.get("Content-Type", "")
+        if "image" not in ct and not re.search(r"\.(jpg|jpeg|png|webp)", img_url, re.I):
+            return None
+        dest.write_bytes(r.content)
+        with Image.open(dest) as im:
+            if im.width >= min_w and im.height >= min_h:
+                return dest
+    except Exception:
+        return None
+    return None
+
+
+def _openverse(query, dest):
+    """Openverse CC image aggregator. Only accept results whose title/tags are
+    relevant to the query (QA against off-topic matches). No key."""
+    try:
+        r = requests.get(
+            "https://api.openverse.org/v1/images/",
+            params={"q": query, "page_size": 15, "mature": "false"},
+            timeout=20, headers=_UA)
+        r.raise_for_status()
+        for item in r.json().get("results", []):
+            meta = " ".join([item.get("title", "")]
+                            + [t.get("name", "") for t in (item.get("tags") or [])])
+            if not _is_relevant(meta, query):
+                continue
+            for key in ("url", "thumbnail"):
+                u = item.get(key)
+                if u and _try_download(u, dest):
+                    return dest
+    except Exception:
+        return None
+    return None
+
+
+def _wikimedia(query, dest):
+    """Wikimedia Commons full-text image search; file title must be relevant."""
+    try:
+        r = requests.get(
+            "https://commons.wikimedia.org/w/api.php",
+            params={"action": "query", "generator": "search",
+                    "gsrsearch": query, "gsrnamespace": 6, "gsrlimit": 15,
+                    "prop": "imageinfo", "iiprop": "url|extmetadata",
+                    "iiurlwidth": 1280, "format": "json"},
+            timeout=20, headers=_UA)
+        r.raise_for_status()
+        for page in r.json().get("query", {}).get("pages", {}).values():
+            meta = page.get("title", "")
+            if not _is_relevant(meta, query):
+                continue
+            for info in page.get("imageinfo", []):
+                u = info.get("thumburl") or info.get("url")
+                if u and _try_download(u, dest):
+                    return dest
+    except Exception:
+        return None
+    return None
+
+
+def _wikipedia(query, dest):
+    """Lead image of the best-matching Wikipedia article -- inherently relevant
+    for named entities (places, institutions, people). No key."""
+    try:
+        r = requests.get(
+            "https://en.wikipedia.org/w/api.php",
+            params={"action": "query", "list": "search", "srsearch": query,
+                    "srlimit": 3, "format": "json"},
+            timeout=20, headers=_UA)
+        r.raise_for_status()
+        for hit in r.json().get("query", {}).get("search", []):
+            # Prefer the article's full-resolution lead image (pageimages).
+            try:
+                pi = requests.get(
+                    "https://en.wikipedia.org/w/api.php",
+                    params={"action": "query", "titles": hit["title"],
+                            "prop": "pageimages", "piprop": "original",
+                            "format": "json"},
+                    timeout=20, headers=_UA)
+                for page in pi.json().get("query", {}).get("pages", {}).values():
+                    u = page.get("original", {}).get("source")
+                    if u and _try_download(u, dest):
+                        return dest
+            except Exception:
+                pass
+            title = quote(hit["title"].replace(" ", "_"))
+            s = requests.get(
+                "https://en.wikipedia.org/api/rest_v1/page/summary/" + title,
+                timeout=20, headers=_UA)
+            if not s.ok:
+                continue
+            data = s.json()
+            for key in ("originalimage", "thumbnail"):
+                u = data.get(key, {}).get("source")
+                if u and _try_download(u, dest):
+                    return dest
+    except Exception:
+        return None
+    return None
+
+
+def _query_variants(query):
+    """Full query first, then shorter prefixes, so a specific cue like
+    'City of London street 1950s black and white' still resolves to
+    'City of London' when the exact phrase finds nothing."""
+    words = query.split()
+    variants = [query]
+    for n in (5, 4, 3, 2):
+        if len(words) > n:
+            variants.append(" ".join(words[:n]))
+    seen, out = set(), []
+    for v in variants:
+        k = v.lower()
+        if k not in seen:
+            seen.add(k)
+            out.append(v)
+    return out
+
+
+def search_image_by_query(query, tag, workdir):
+    """Fetch a real, relevant photo for a beat using its image-search cue.
+    Wikipedia/Wikimedia (high precision for named things) are tried before
+    Openverse. Returns None if nothing relevant is found (caller -> AI art)."""
+    if not query:
+        return None
+    if query in _query_cache:
+        return _query_cache[query]
+    dest = workdir / f"src_{tag}.jpg"
+    result = None
+    for variant in _query_variants(query):
+        result = (_wikipedia(variant, dest) or _wikimedia(variant, dest)
+                  or _openverse(variant, dest))
+        if result:
+            break
+    _query_cache[query] = result
+    return result
+
+
+# --- Blended per-beat visuals: photo | flow | art | auto -------------------- #
+# A beat may carry an optional "visual" hint:
+#   {"type": "photo"|"flow"|"art"|"auto",
+#    "nodes": ["step 1", "step 2", ...],   # for flow charts
+#    "direction": "lr"|"td",               # flow layout (optional)
+#    "prompt": "..."}                      # art override (optional)
+# The dispatcher honors the type, with graceful fallback so every beat gets a
+# real visual (motif card is the last resort). Works for ANY subject.
+
+def _art_prompt(beat, v):
+    """Professor-framed prompt for the image model -> clear, simple visuals."""
+    term = beat.get("term", "this idea")
+    caption = beat.get("caption", "")
+    cue = v.get("prompt") or beat.get("query") or caption
+    return (
+        f"You are a professor and you are trying to explain '{term}' as simply "
+        f"as possible to a curious beginner. Create one clear, simple, visually "
+        f"engaging educational illustration that gets across this idea: {caption} "
+        f"Focus the picture on: {cue}. Modern flat infographic style, clean and "
+        f"uncluttered, dark navy background, teal and amber accents, soft depth, "
+        f"no words or text in the image, high quality."
+    )
+
+
+def generate_ai_image(beat, v, tag, workdir):
+    """Generate a topical illustration. Uses a keyless image endpoint by
+    default; if OPENAI_API_KEY is set, prefer that for higher fidelity."""
+    prompt = _art_prompt(beat, v)
+    dest = workdir / f"ai_{tag}.jpg"
+    seed = abs(hash(prompt)) % 100000
+
+    key = os.environ.get("OPENAI_API_KEY")
+    if key:
+        try:
+            r = requests.post(
+                "https://api.openai.com/v1/images/generations",
+                headers={"Authorization": f"Bearer {key}"},
+                json={"model": "gpt-image-1", "prompt": prompt,
+                      "size": "1536x1024", "n": 1},
+                timeout=120)
+            if r.ok:
+                import base64
+                data = r.json()["data"][0]
+                if data.get("b64_json"):
+                    dest.write_bytes(base64.b64decode(data["b64_json"]))
+                    return dest
+                if data.get("url") and _try_download(data["url"], dest):
+                    return dest
+        except Exception:
+            pass
+
+    # Keyless fallback: Pollinations text-to-image (no API key required).
+    # Retry a few times (with varied seeds) to ride out transient failures,
+    # so an `art` beat doesn't silently fall back to an off-topic photo.
+    for attempt in range(4):
+        try:
+            url = ("https://image.pollinations.ai/prompt/" + quote(prompt)
+                   + f"?width=1280&height=960&nologo=true&seed={seed + attempt}")
+            if _try_download(url, dest, min_w=512, min_h=384):
+                return dest
+        except Exception:
+            pass
+        time.sleep(2 * (attempt + 1))  # backoff to ride out rate limits
+    return None
+
+
+def render_flowchart(beat, v, tag, workdir):
+    """Draw a clean flow chart / relationship diagram from `nodes`."""
+    nodes = [n for n in (v.get("nodes") or []) if str(n).strip()]
+    if len(nodes) < 2:
+        return None
+    direction = v.get("direction") or ("lr" if len(nodes) <= 3 else "td")
+    W, H = 1280, 860
+    img = Image.new("RGB", (W, H), "#0b1020")
+    d = ImageDraw.Draw(img)
+    for y in range(H):
+        bl = y / H
+        d.line((0, y, W, y), fill=(int(11 + bl * 10), int(16 + bl * 30), int(32 + bl * 26)))
+
+    # Title from the beat term.
+    title = beat.get("term", "")
+    if title:
+        for i, line in enumerate(wrap(d, title, SUB, W - 160)[:1]):
+            tw = d.textbbox((0, 0), line, font=SUB)[2]
+            d.text(((W - tw) // 2, 36), line, font=SUB, fill="#f8fafc")
+    top = 150
+    accent = _PALETTE
+
+    def box(cx, cy, bw, bh, idx, text):
+        d.rounded_rectangle((cx - bw // 2, cy - bh // 2, cx + bw // 2, cy + bh // 2),
+                            radius=22, fill="#111827",
+                            outline=accent[idx % len(accent)], width=5)
+        for j, line in enumerate(wrap(d, text, BODY, bw - 48)[:4]):
+            tw = d.textbbox((0, 0), line, font=BODY)[2]
+            d.text((cx - tw // 2, cy - 14 * min(len(wrap(d, text, BODY, bw - 48)[:4]), 4) + j * 38),
+                   line, font=BODY, fill="#e2e8f0")
+
+    def arrow(x1, y1, x2, y2):
+        d.line((x1, y1, x2, y2), fill="#7dd3fc", width=7)
+        import math
+        ang = math.atan2(y2 - y1, x2 - x1)
+        for s in (2.6, -2.6):
+            d.line((x2, y2, x2 - 26 * math.cos(ang + s / 6 + (s > 0 and 0.5 or -0.5)),
+                    y2 - 26 * math.sin(ang + (0.5 if s > 0 else -0.5))), fill="#7dd3fc", width=7)
+
+    if direction == "lr":
+        n = len(nodes)
+        bw = min(360, (W - 120 - (n - 1) * 70) // n)
+        bh = 230
+        gap = (W - n * bw) // (n + 1)
+        cy = top + (H - top) // 2 - 30
+        centers = [gap + bw // 2 + i * (bw + gap) for i in range(n)]
+        for i, (cx, text) in enumerate(zip(centers, nodes)):
+            box(cx, cy, bw, bh, i, str(text))
+            if i < n - 1:
+                arrow(cx + bw // 2 + 6, cy, centers[i + 1] - bw // 2 - 6, cy)
+    else:
+        n = len(nodes)
+        bw = min(820, W - 240)
+        bh = min(150, (H - top - (n - 1) * 46) // n)
+        gap = (H - top - n * bh) // (n + 1)
+        cx = W // 2
+        centers = [top + gap + bh // 2 + i * (bh + gap) for i in range(n)]
+        for i, (cy, text) in enumerate(zip(centers, nodes)):
+            box(cx, cy, bw, bh, i, str(text))
+            if i < n - 1:
+                arrow(cx, cy + bh // 2 + 6, cx, centers[i + 1] - bh // 2 - 6)
+
+    dest = workdir / f"flow_{tag}.png"
+    img.save(dest)
+    return dest
+
+
+def _auto_visual_type(beat):
+    """Heuristic when a beat has no explicit type. Flow needs author-supplied
+    nodes, so auto chooses between a topical photo and an AI illustration."""
+    v = beat.get("visual") or {}
+    if v.get("nodes"):
+        return "flow"
+    return "photo" if beat.get("query") else "art"
+
+
+# --- People: show a portrait whenever a person is introduced --------------- #
+_portrait_cache = {}
+
+
+def _slug(s):
+    return re.sub(r"[^a-z0-9]+", "_", s.lower()).strip("_")
+
+
+def _portrait(name, dest):
+    """Fetch a portrait of `name` ONLY from a Wikipedia article whose title
+    matches the name (the article's own lead image). This is safe for genuinely
+    notable people and returns None for everyone else, rather than risk showing
+    a same-named stranger. For niche figures, pass an explicit image URL via
+    the spec ({"name": ..., "image": ...})."""
+    parts = [p for p in re.split(r"\s+", name.strip()) if p]
+    if len(parts) < 2:
+        return None
+    first, surname = parts[0].lower(), parts[-1].lower()
+    try:
+        r = requests.get(
+            "https://en.wikipedia.org/w/api.php",
+            params={"action": "query", "list": "search", "srsearch": name,
+                    "srlimit": 3, "format": "json"},
+            timeout=20, headers=_UA)
+        r.raise_for_status()
+        for hit in r.json().get("query", {}).get("search", []):
+            title = hit["title"].lower()
+            # Require BOTH names in the article title -> the right person.
+            if first not in title or surname not in title:
+                continue
+            pi = requests.get(
+                "https://en.wikipedia.org/w/api.php",
+                params={"action": "query", "titles": hit["title"],
+                        "prop": "pageimages", "piprop": "original", "format": "json"},
+                timeout=20, headers=_UA)
+            for page in pi.json().get("query", {}).get("pages", {}).values():
+                u = page.get("original", {}).get("source")
+                if u and _try_download(u, dest, min_w=200, min_h=200):
+                    return dest
+    except Exception:
+        pass
+    return None
+
+
+def _resolve_people(spec_people, workdir):
+    """spec_people: list of names (str) or {"name","image"} dicts.
+    Returns [(name, path), ...] for those that resolve to a real portrait."""
+    out = []
+    for entry in spec_people:
+        name = entry["name"] if isinstance(entry, dict) else entry
+        override = entry.get("image") if isinstance(entry, dict) else None
+        if name in _portrait_cache:
+            if _portrait_cache[name]:
+                out.append((name, _portrait_cache[name]))
+            continue
+        dest = workdir / f"face_{_slug(name)}.jpg"
+        path = None
+        if override and _try_download(override, dest, min_w=160, min_h=160):
+            path = dest
+        if path is None:
+            path = _portrait(name, dest)
+        _portrait_cache[name] = path
+        if path:
+            out.append((name, path))
+    return out
+
+
+def _name_label(d, name, x, y, w, font=None):
+    font = font or SMALL
+    d.rectangle((x, y, x + w, y + 38), fill="#0b1020")
+    line = wrap(d, name, font, w - 16)[:1]
+    if line:
+        d.text((x + 10, y + 6), line[0], font=font, fill="#f8fafc")
+
+
+def portrait_plate(items, tag, workdir):
+    """Big portrait card (1-3 faces side by side) with name labels."""
+    W, H = 1280, 860
+    img = Image.new("RGB", (W, H), "#0b1020")
+    d = ImageDraw.Draw(img)
+    for y in range(H):
+        bl = y / H
+        d.line((0, y, W, y), fill=(int(11 + bl * 10), int(16 + bl * 30), int(32 + bl * 26)))
+    n = max(1, len(items))
+    slot = W // n
+    fw = min(slot - 70, 470)
+    fh = int(fw * 1.22)
+    top = (H - fh) // 2 - 30
+    for i, (name, path) in enumerate(items):
+        try:
+            face = ImageOps.fit(Image.open(path).convert("RGB"), (fw, fh), Image.LANCZOS)
+        except Exception:
+            continue
+        cx = slot * i + slot // 2
+        img.paste(face, (cx - fw // 2, top))
+        d.rounded_rectangle((cx - fw // 2 - 4, top - 4, cx + fw // 2 + 4, top + fh + 4),
+                            radius=14, outline=_PALETTE[i % len(_PALETTE)], width=6)
+        tw = d.textbbox((0, 0), name, font=SUB)[2]
+        if tw > fw + 40:
+            _name_label(d, name, cx - fw // 2, top + fh + 18, fw)
+        else:
+            d.text((cx - tw // 2, top + fh + 20), name, font=SUB, fill="#f8fafc")
+    dest = workdir / f"people_{tag}.png"
+    img.save(dest)
+    return dest
+
+
+def overlay_portraits(main_path, items, dest):
+    """Composite labeled portrait inset(s) onto an existing visual."""
+    try:
+        base = Image.open(main_path).convert("RGB")
+    except Exception:
+        return main_path
+    BW, BH = base.size
+    iw = max(150, BW // 5)
+    ih = int(iw * 1.2)
+    x, y = 22, BH - ih - 50
+    d = ImageDraw.Draw(base)
+    for name, path in items[:2]:
+        try:
+            face = ImageOps.fit(Image.open(path).convert("RGB"), (iw, ih), Image.LANCZOS)
+        except Exception:
+            continue
+        base.paste(face, (x, y))
+        d.rectangle((x, y, x + iw, y + ih), outline="#7dd3fc", width=4)
+        _name_label(d, name, x, y + ih, iw)
+        x += iw + 18
+    base.save(dest)
+    return dest
+
+
+def acquire_visual(beat, tag, workdir):
+    """Return a path to this beat's visual. Honors beat['visual']['type']
+    (photo|flow|art|person) with graceful fallback, and overlays a portrait
+    whenever the beat names a person to show. Thread-safe enough to run many
+    beats in parallel."""
+    v = beat.get("visual") or {}
+    vtype = v.get("type", "auto")
+    if vtype == "auto":
+        vtype = _auto_visual_type(beat)
+
+    # People to show (string, list, or {"name","image"} entries).
+    spec_people = v.get("people") or v.get("person")
+    if vtype == "person" and not spec_people:
+        spec_people = v.get("name")
+    if isinstance(spec_people, (str, dict)):
+        spec_people = [spec_people]
+    portraits = _resolve_people(spec_people, workdir) if spec_people else []
+
+    # Dedicated portrait slide.
+    if vtype == "person":
+        if portraits:
+            return portrait_plate(portraits, tag, workdir)
+        vtype = "photo"  # no verified portrait -> fall back to a topical photo
+
+    # Main visual.
+    main = None
+    if vtype == "flow":
+        main = render_flowchart(beat, v, tag, workdir)
+        if main is None:
+            vtype = "photo"
+    if main is None and vtype == "art":
+        main = generate_ai_image(beat, v, tag, workdir)
+    if main is None:
+        main = (search_image_by_query(beat.get("query"), tag, workdir)
+                or download_image(beat.get("url"), tag, workdir))
+    if main is None:
+        main = generate_ai_image(beat, v, tag, workdir)
+
+    # Overlay portrait(s) as an inset when requested alongside another visual.
+    if main and portraits:
+        return overlay_portraits(main, portraits, workdir / f"ov_{tag}.png")
+    return main
 
 
 def _panel(w, h):
@@ -540,9 +1031,18 @@ def build_lesson(spec, lesson, out, work):
                       is_first=ci == 0, beat_index=bi)
             subcards.append(sc)
 
+    # One visual per beat (flow chart, photo, or AI art), fetched in parallel
+    # and reused across that beat's sub-cards.
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        futs = {bi: ex.submit(acquire_visual, beat, f"L{n}_{bi:02d}", work)
+                for bi, beat in enumerate(beats)}
+        beat_imgs = {bi: f.result() for bi, f in futs.items()}
+    got = sum(1 for v in beat_imgs.values() if v)
+    print(f"  visuals: {got}/{len(beats)} beats")
+
     cards, weights = [], []
     for idx, sc in enumerate(subcards):
-        img = download_image(sc.get("url"), f"L{n}_{sc['beat_index']:02d}", work) if sc["is_first"] else None
+        img = beat_imgs.get(sc["beat_index"])
         cards.append(render_card(spec["course_title"], lesson, sc, idx, idx * 3 + 1, img, work))
         weights.append(sc["weight"])
     print(f"  cards: {len(cards)} (~{total / len(cards):.0f}s each)")
